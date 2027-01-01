@@ -32,7 +32,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Verify tag matches package.json version
         if: startsWith(github.ref, 'refs/tags/v')
@@ -53,27 +52,26 @@ jobs:
         run: npm run check
 
       - name: Upgrade npm for OIDC Trusted Publishing support
-        run: npm install -g npm@latest
+        run: |
+          npm install -g npm@latest
+          npm --version
 
       - name: Dry run pack
         if: inputs.dry_run == true
         run: npm pack --dry-run
 
-      - name: Publish to npm (NPM_TOKEN fallback)
-        if: inputs.dry_run != true && env.HAS_NPM_TOKEN == 'true'
+      - name: Publish to npm
+        if: inputs.dry_run != true
         env:
-          HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --provenance --access public
-
-      - name: Publish to npm (OIDC Trusted Publishing)
-        if: inputs.dry_run != true && env.HAS_NPM_TOKEN != 'true'
-        env:
-          HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          echo "No NPM_TOKEN secret set — attempting npm OIDC Trusted Publishing."
-          echo "If this fails, configure Trusted Publisher (LumiACGN/dsh-taskkit, workflow publish.yml) on npmjs.com or add an NPM_TOKEN secret."
-          npm publish --provenance --access public
+          if [ -n "${NPM_TOKEN}" ]; then
+            echo "Publishing with NPM_TOKEN secret..."
+            npm publish --provenance --access public --//registry.npmjs.org/:_authToken="${NPM_TOKEN}"
+          else
+            echo "Publishing with npm OIDC Trusted Publishing..."
+            npm publish --provenance --access public
+          fi
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v') && inputs.dry_run != true
