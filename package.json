@@ -1,6 +1,6 @@
 {
   "name": "dsh-taskkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local deterministic workflow workbench for DeepSeek Harness: YAML/JSON recipes, safe patch_file backup/restore, streaming exec, Zip Slip-safe unzip, confirm checkpoints, Dry Run diffs, and dsh AI linkage.",
   "type": "module",
   "license": "MIT",
