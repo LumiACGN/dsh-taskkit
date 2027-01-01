@@ -1,0 +1,66 @@
+{
+  "name": "dsh-taskkit",
+  "version": "0.1.0",
+  "description": "Local deterministic workflow workbench for DeepSeek Harness: YAML/JSON recipes, safe patch_file backup/restore, streaming exec, Zip Slip-safe unzip, confirm checkpoints, Dry Run diffs, and dsh AI linkage.",
+  "type": "module",
+  "license": "MIT",
+  "author": "LumiACGN",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LumiACGN/dsh-taskkit.git"
+  },
+  "homepage": "https://github.com/LumiACGN/dsh-taskkit#readme",
+  "bugs": {
+    "url": "https://github.com/LumiACGN/dsh-taskkit/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "workflow",
+    "local-first"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.2",
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/check.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "scripts",
+    "README.md",
+    "RECIPE_SPEC.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

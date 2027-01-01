@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Local workflows",
+    "description": "Open-source, lightweight, deterministic local workflow workbench for DeepSeek Harness. Supports external YAML/JSON recipes, dynamic date formatting, raw-byte patch_file backup and crash recovery, streaming command execution, Zip Slip-safe unzip, manual confirm checkpoints, Dry Run inline diffs, and one-click dsh chat creation and troubleshooting."
+  }
+}

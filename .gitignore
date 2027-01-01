@@ -1,0 +1,45 @@
+# Build artifacts & caches
+dist/
+node_modules/
+*.tgz
+coverage/
+.tmp/
+test-tmp/
+*.log
+.DS_Store
+Thumbs.db
+
+# External workflow data & backups (never commit user data)
+.dsh-taskkit/
+recipes/
+backups/
+history/
+state.json
+*.bak
+*.orig
+*.tmp
+
+# Secrets & personal IDE configs
+.env
+.env.*
+.npmrc
+.vscode/
+.cursor/
+.idea/
+*.local.*
+*.pem
+*.key
+credentials*
+
+# Local workflow scripts & data artifacts
+*.xml
+*.php
+*.csv
+*.zip
+*.7z
+*.exe
+*.bat
+*.ps1
+*.sql
+*.db
+*.sqlite
