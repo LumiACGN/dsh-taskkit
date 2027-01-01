@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync, realpathSync } from 'node:fs'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
@@ -15,7 +16,22 @@ function assertSandboxAllowed(targetPath, sandboxPolicy) {
   assert.ok(sandboxPolicy, `Missing sandboxPolicy for mutation on "${targetPath}"`)
   assert.equal(sandboxPolicy.mode, 'workspace-write')
   const roots = [sandboxPolicy.workspaceRoot, ...(sandboxPolicy.additionalWritableRoots ?? [])]
-  const norm = (p) => (process.platform === 'win32' ? path.resolve(p).toLowerCase() : path.resolve(p))
+  const norm = (p) => {
+    const abs = path.resolve(p)
+    const parts = []
+    let cur = abs
+    while (cur !== path.dirname(cur) && !existsSync(cur)) {
+      parts.push(path.basename(cur))
+      cur = path.dirname(cur)
+    }
+    try {
+      const real = realpathSync.native(cur)
+      const full = parts.length > 0 ? path.join(real, ...parts.reverse()) : real
+      return process.platform === 'win32' ? full.toLowerCase() : full
+    } catch {
+      return process.platform === 'win32' ? abs.toLowerCase() : abs
+    }
+  }
   const tgt = norm(targetPath)
   const ok = roots.some((r) => {
     const nr = norm(r)
